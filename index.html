@@ -1,0 +1,1254 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Navya Codelabs — Web Builders, Software Architects & Student Internships</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            surface: '#0A0A0C',
+            card: '#111115',
+            border: '#1F1F26',
+            accent: '#6366F1',
+            accentLight: '#818CF8',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #070709;
+      color: #F4F4F6;
+    }
+    .grid-bg {
+      background-image: linear-gradient(to right, rgba(255,255,255,0.03) 1px, transparent 1px),
+                        linear-gradient(to bottom, rgba(255,255,255,0.03) 1px, transparent 1px);
+      background-size: 48px 48px;
+    }
+
+    /* Full-Size A4 Landscape Certificate Print Styling */
+    @page {
+      size: A4 landscape;
+      margin: 0;
+    }
+
+    @media print {
+      html, body {
+        width: 297mm;
+        height: 210mm;
+        margin: 0 !important;
+        padding: 0 !important;
+        background: #ffffff !important;
+        color: #0f172a !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+      #printOverlay {
+        position: static !important;
+        display: block !important;
+        background: #ffffff !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        overflow: visible !important;
+      }
+      #printContainer {
+        max-width: none !important;
+        width: 297mm !important;
+        margin: 0 !important;
+      }
+      #printSheet {
+        width: 297mm !important;
+        min-height: 210mm !important;
+        max-width: 297mm !important;
+        margin: 0 !important;
+        padding: 12mm 16mm !important;
+        border-radius: 0 !important;
+        box-shadow: none !important;
+        page-break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-indigo-500 selection:text-white">
+
+  <!-- Navbar -->
+  <header class="no-print sticky top-0 z-50 border-b border-white/10 bg-[#070709]/85 backdrop-blur-md">
+    <div class="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
+      <a href="#home" onclick="showMainView()" class="flex items-center gap-2.5 text-lg font-semibold tracking-tight text-white">
+        <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-indigo-600 font-mono text-sm font-bold text-white">NC</span>
+        Navya Codelabs
+      </a>
+      <nav class="hidden items-center gap-6 text-sm text-zinc-400 md:flex">
+        <a href="#services" onclick="showMainView()" class="transition hover:text-white">Services</a>
+        <a href="#internships" onclick="showMainView()" class="font-medium text-indigo-400 transition hover:text-indigo-300">Internships & Projects</a>
+        <a href="#work" onclick="showMainView()" class="transition hover:text-white">Work</a>
+        <a href="#pricing" onclick="showMainView()" class="transition hover:text-white">Pricing</a>
+        <button type="button" onclick="showVerifyView()" class="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1 font-mono text-xs text-emerald-300 transition hover:bg-emerald-500/20">
+          <span class="h-1.5 w-1.5 rounded-full bg-emerald-400"></span>
+          Verify ID
+        </button>
+      </nav>
+      <div class="flex items-center gap-2.5">
+        <button type="button" onclick="showVerifyView()" class="rounded-lg border border-emerald-500/40 bg-emerald-500/10 px-3 py-2 text-xs font-medium text-emerald-300 md:hidden">
+          Verify ID
+        </button>
+        <a href="#contact" onclick="showMainView()" class="rounded-lg bg-white px-4 py-2 text-sm font-medium text-black transition hover:bg-zinc-200">
+          Start a project
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== MAIN WEBSITE VIEW ==================== -->
+  <div id="mainView" class="no-print">
+
+    <!-- Hero Section -->
+    <section id="home" class="grid-bg relative overflow-hidden border-b border-white/10 pt-20 pb-24">
+      <div class="pointer-events-none absolute -top-24 left-1/2 h-96 w-[600px] -translate-x-1/2 rounded-full bg-indigo-600/20 blur-[120px]"></div>
+      <div class="mx-auto max-w-6xl px-6">
+        <div class="inline-flex items-center gap-2 rounded-full border border-indigo-500/30 bg-indigo-500/10 px-3.5 py-1 text-xs font-medium text-indigo-300">
+          <span class="h-1.5 w-1.5 rounded-full bg-indigo-400"></span>
+          Founded by Harsh Bhoi · Web Architecture & Multi-Domain Tech Academy
+        </div>
+        <h1 class="mt-6 max-w-3xl text-4xl font-bold tracking-tight text-white sm:text-6xl sm:leading-[1.1]">
+          World-class websites.<br />
+          <span class="bg-gradient-to-r from-indigo-400 via-purple-300 to-white bg-clip-text text-transparent">Built for growth.</span>
+        </h1>
+        <p class="mt-6 max-w-2xl text-base leading-relaxed text-zinc-400 sm:text-lg">
+          Navya Codelabs is a web development & software engineering studio led by Harsh Bhoi in Gujarat. We build high-performance web apps for businesses and mentor students across all tech domains with real internships & college projects.
+        </p>
+        <div class="mt-9 flex flex-wrap items-center gap-4">
+          <a href="#contact" class="rounded-lg bg-indigo-600 px-6 py-3 text-sm font-medium text-white shadow-lg shadow-indigo-600/25 transition hover:bg-indigo-500">
+            Start your project →
+          </a>
+          <a href="#internships" class="rounded-lg border border-indigo-500/40 bg-indigo-500/10 px-6 py-3 text-sm font-medium text-indigo-200 transition hover:bg-indigo-500/20">
+            All-Course Internships & Projects
+          </a>
+          <button type="button" onclick="showVerifyView()" class="rounded-lg border border-emerald-500/40 bg-emerald-500/10 px-5 py-3 text-sm font-medium text-emerald-300 transition hover:bg-emerald-500/20">
+            ✓ Verify Certificate / Offer Letter
+          </button>
+        </div>
+
+        <!-- Metrics Bar -->
+        <div class="mt-16 grid grid-cols-2 gap-6 border-t border-white/10 pt-10 sm:grid-cols-4">
+          <div>
+            <div class="text-3xl font-bold text-white">25+</div>
+            <div class="mt-1 text-xs uppercase tracking-wider text-zinc-500">Projects shipped</div>
+          </div>
+          <div>
+            <div class="text-3xl font-bold text-white">100+</div>
+            <div class="mt-1 text-xs uppercase tracking-wider text-zinc-500">Students trained</div>
+          </div>
+          <div>
+            <div class="text-3xl font-bold text-emerald-400">99</div>
+            <div class="mt-1 text-xs uppercase tracking-wider text-zinc-500">Lighthouse avg</div>
+          </div>
+          <div>
+            <div class="text-3xl font-bold text-indigo-400">All Domains</div>
+            <div class="mt-1 text-xs uppercase tracking-wider text-zinc-500">Internships & Projects</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="border-b border-white/10 py-24">
+      <div class="mx-auto max-w-6xl px-6">
+        <div class="font-mono text-xs uppercase tracking-widest text-indigo-400">What we build</div>
+        <h2 class="mt-2 text-3xl font-bold tracking-tight text-white sm:text-4xl">Three things, done exceptionally well</h2>
+        <p class="mt-3 max-w-2xl text-zinc-400">
+          We focus on the core categories where we ship reliable, high-speed software every single time.
+        </p>
+
+        <div class="mt-12 grid gap-6 md:grid-cols-3">
+          <div class="group rounded-2xl border border-white/10 bg-[#111115] p-8 transition hover:border-indigo-500/50">
+            <div class="text-2xl text-indigo-400">◆</div>
+            <h3 class="mt-5 text-xl font-semibold text-white">Custom Web Apps</h3>
+            <p class="mt-3 text-sm leading-relaxed text-zinc-400">
+              High-performance web applications with clean UI and scalable architecture tailored to your business workflow.
+            </p>
+            <a href="#contact" class="mt-6 inline-block text-sm font-medium text-indigo-400 transition group-hover:translate-x-1">
+              Learn more →
+            </a>
+          </div>
+
+          <div class="group rounded-2xl border border-white/10 bg-[#111115] p-8 transition hover:border-indigo-500/50">
+            <div class="text-2xl text-indigo-400">◈</div>
+            <h3 class="mt-5 text-xl font-semibold text-white">E-commerce Platforms</h3>
+            <p class="mt-3 text-sm leading-relaxed text-zinc-400">
+              Conversion-focused online stores with fast page loads, Razorpay/Stripe checkout, and inventory management.
+            </p>
+            <a href="#contact" class="mt-6 inline-block text-sm font-medium text-indigo-400 transition group-hover:translate-x-1">
+              Learn more →
+            </a>
+          </div>
+
+          <div class="group rounded-2xl border border-white/10 bg-[#111115] p-8 transition hover:border-indigo-500/50">
+            <div class="text-2xl text-indigo-400">◇</div>
+            <h3 class="mt-5 text-xl font-semibold text-white">OTT & Streaming</h3>
+            <p class="mt-3 text-sm leading-relaxed text-zinc-400">
+              Video & learning platforms with smooth adaptive streaming, user accounts, and gated content access.
+            </p>
+            <a href="#contact" class="mt-6 inline-block text-sm font-medium text-indigo-400 transition group-hover:translate-x-1">
+              Learn more →
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Student Internships & Academic Projects (ALL COURSES) -->
+    <section id="internships" class="border-b border-white/10 bg-[#0A0A0E] py-24">
+      <div class="mx-auto max-w-6xl px-6">
+        <div class="flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <div class="font-mono text-xs uppercase tracking-widest text-emerald-400">BCA · MCA · B.Tech · BE · Diploma · B.Sc IT</div>
+            <h2 class="mt-2 text-3xl font-bold tracking-tight text-white sm:text-4xl">All-Course Internships & College Projects</h2>
+            <p class="mt-3 max-w-2xl text-zinc-400">
+              Har course aur branch ke students ke liye internships aur final/minor year projects — live practical work, complete documentation, aur official A4 printable & verifiable certificate ke saath.
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-3">
+            <button type="button" onclick="showVerifyView()" class="rounded-lg border border-emerald-500/40 bg-emerald-500/10 px-4 py-2.5 text-sm font-medium text-emerald-300 transition hover:bg-emerald-500/20">
+              Verify Credential ID
+            </button>
+            <a href="#contact" class="rounded-lg bg-emerald-600 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-emerald-500">
+              Apply for Internship →
+            </a>
+          </div>
+        </div>
+
+        <!-- Supported Tracks Strip -->
+        <div class="mt-8 flex flex-wrap gap-2">
+          <span class="rounded-full border border-white/10 bg-white/5 px-3.5 py-1.5 font-mono text-xs text-zinc-200">Web & Full-Stack</span>
+          <span class="rounded-full border border-white/10 bg-white/5 px-3.5 py-1.5 font-mono text-xs text-zinc-200">AI & Machine Learning</span>
+          <span class="rounded-full border border-white/10 bg-white/5 px-3.5 py-1.5 font-mono text-xs text-zinc-200">Python & Data Science</span>
+          <span class="rounded-full border border-white/10 bg-white/5 px-3.5 py-1.5 font-mono text-xs text-zinc-200">Android / Flutter / Mobile Apps</span>
+          <span class="rounded-full border border-white/10 bg-white/5 px-3.5 py-1.5 font-mono text-xs text-zinc-200">Java / C++ / PHP / .NET</span>
+          <span class="rounded-full border border-white/10 bg-white/5 px-3.5 py-1.5 font-mono text-xs text-zinc-200">UI/UX & Cloud / DevOps</span>
+        </div>
+
+        <div class="mt-10 grid gap-6 md:grid-cols-3">
+          <div class="rounded-2xl border border-white/10 bg-[#111115] p-7 transition hover:border-emerald-500/40">
+            <div class="inline-flex rounded-lg bg-emerald-500/10 px-3 py-1 font-mono text-xs text-emerald-400">01 · All Streams</div>
+            <h3 class="mt-4 text-xl font-semibold text-white">Industrial Internships</h3>
+            <p class="mt-2 text-sm leading-relaxed text-zinc-400">
+              15-day, 1-month, aur 3-month hands-on internships across all major tech domains with offer letter & completion certificate.
+            </p>
+            <ul class="mt-4 space-y-2 text-xs text-zinc-300">
+              <li>✓ Printable Offer Letter & Completion Certificate</li>
+              <li>✓ Unique Verifiable Credential ID (NC-YYMM-XXXX)</li>
+              <li>✓ Hands-on Task + Mentor Guidance</li>
+            </ul>
+          </div>
+
+          <div class="rounded-2xl border border-white/10 bg-[#111115] p-7 transition hover:border-emerald-500/40">
+            <div class="inline-flex rounded-lg bg-indigo-500/10 px-3 py-1 font-mono text-xs text-indigo-400">02 · College Submission</div>
+            <h3 class="mt-4 text-xl font-semibold text-white">Final & Minor Year Projects</h3>
+            <p class="mt-2 text-sm leading-relaxed text-zinc-400">
+              Custom projects across Web, AI/ML, Python, Mobile Apps, Data Science, aur Management Systems with working code.
+            </p>
+            <ul class="mt-4 space-y-2 text-xs text-zinc-300">
+              <li>✓ Complete Source Code + Database</li>
+              <li>✓ Project Report / Documentation & PPT</li>
+              <li>✓ Full Viva & Code Walkthrough</li>
+            </ul>
+          </div>
+
+          <div class="rounded-2xl border border-white/10 bg-[#111115] p-7 transition hover:border-emerald-500/40">
+            <div class="inline-flex rounded-lg bg-purple-500/10 px-3 py-1 font-mono text-xs text-purple-400">03 · Career Launch</div>
+            <h3 class="mt-4 text-xl font-semibold text-white">Mentorship & Real Exposure</h3>
+            <p class="mt-2 text-sm leading-relaxed text-zinc-400">
+              Resume & portfolio guidance, interview prep, aur real project workflow samajhne ka practical experience.
+            </p>
+            <ul class="mt-4 space-y-2 text-xs text-zinc-300">
+              <li>✓ Online & Offline (Himatnagar) Support</li>
+              <li>✓ Direct Guidance from Harsh Bhoi</li>
+              <li>✓ Top Performers Opportunity on Live Work</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Selected Work -->
+    <section id="work" class="border-b border-white/10 py-24">
+      <div class="mx-auto max-w-6xl px-6">
+        <div class="font-mono text-xs uppercase tracking-widest text-indigo-400">Selected work</div>
+        <h2 class="mt-2 text-3xl font-bold tracking-tight text-white sm:text-4xl">Featured projects</h2>
+        <p class="mt-3 text-zinc-400">A sample of what Navya Codelabs builds across web and software.</p>
+
+        <div class="mt-12 grid gap-6 md:grid-cols-2">
+          <div class="rounded-2xl border border-white/10 bg-[#111115] p-7 transition hover:border-white/25">
+            <div class="flex items-center justify-between">
+              <span class="flex h-10 w-10 items-center justify-center rounded-lg bg-indigo-500/15 font-mono text-sm font-bold text-indigo-300">Nv</span>
+              <span class="font-mono text-xs text-zinc-500">E-commerce · 2026</span>
+            </div>
+            <h3 class="mt-5 text-xl font-semibold text-white">Nova — Headless E-commerce</h3>
+            <p class="mt-2 text-sm leading-relaxed text-zinc-400">
+              A fast online storefront with custom cart drawer, order tracking, and Razorpay/Stripe payment flow.
+            </p>
+            <div class="mt-5 flex flex-wrap gap-2 font-mono text-xs text-zinc-300">
+              <span class="rounded-md bg-white/5 px-2.5 py-1">React / Next.js</span>
+              <span class="rounded-md bg-white/5 px-2.5 py-1">Razorpay</span>
+              <span class="rounded-md bg-white/5 px-2.5 py-1">Cloud API</span>
+            </div>
+          </div>
+
+          <div class="rounded-2xl border border-white/10 bg-[#111115] p-7 transition hover:border-white/25">
+            <div class="flex items-center justify-between">
+              <span class="flex h-10 w-10 items-center justify-center rounded-lg bg-emerald-500/15 font-mono text-sm font-bold text-emerald-300">Lm</span>
+              <span class="font-mono text-xs text-zinc-500">OTT & Streaming · 2026</span>
+            </div>
+            <h3 class="mt-5 text-xl font-semibold text-white">Lumen — OTT Streaming Platform</h3>
+            <p class="mt-2 text-sm leading-relaxed text-zinc-400">
+              A subscription video platform with adaptive streaming, user profiles, and content management dashboard.
+            </p>
+            <div class="mt-5 flex flex-wrap gap-2 font-mono text-xs text-zinc-300">
+              <span class="rounded-md bg-white/5 px-2.5 py-1">Web App</span>
+              <span class="rounded-md bg-white/5 px-2.5 py-1">Video Streaming</span>
+              <span class="rounded-md bg-white/5 px-2.5 py-1">Admin Panel</span>
+            </div>
+          </div>
+
+          <div class="rounded-2xl border border-white/10 bg-[#111115] p-7 transition hover:border-white/25">
+            <div class="flex items-center justify-between">
+              <span class="flex h-10 w-10 items-center justify-center rounded-lg bg-purple-500/15 font-mono text-sm font-bold text-purple-300">Hx</span>
+              <span class="font-mono text-xs text-zinc-500">Web Application · 2026</span>
+            </div>
+            <h3 class="mt-5 text-xl font-semibold text-white">Helix — SaaS Management Suite</h3>
+            <p class="mt-2 text-sm leading-relaxed text-zinc-400">
+              A multi-user business dashboard with analytics, role permissions, and database-backed workflows.
+            </p>
+            <div class="mt-5 flex flex-wrap gap-2 font-mono text-xs text-zinc-300">
+              <span class="rounded-md bg-white/5 px-2.5 py-1">Dashboard</span>
+              <span class="rounded-md bg-white/5 px-2.5 py-1">SQL / NoSQL</span>
+              <span class="rounded-md bg-white/5 px-2.5 py-1">REST APIs</span>
+            </div>
+          </div>
+
+          <div class="rounded-2xl border border-white/10 bg-[#111115] p-7 transition hover:border-white/25">
+            <div class="flex items-center justify-between">
+              <span class="flex h-10 w-10 items-center justify-center rounded-lg bg-amber-500/15 font-mono text-sm font-bold text-amber-300">Au</span>
+              <span class="font-mono text-xs text-zinc-500">Marketing · 2026</span>
+            </div>
+            <h3 class="mt-5 text-xl font-semibold text-white">Aurora — Corporate Website</h3>
+            <p class="mt-2 text-sm leading-relaxed text-zinc-400">
+              A responsive business website with smooth animations, inquiry capture, and easy content updates.
+            </p>
+            <div class="mt-5 flex flex-wrap gap-2 font-mono text-xs text-zinc-300">
+              <span class="rounded-md bg-white/5 px-2.5 py-1">Responsive UI</span>
+              <span class="rounded-md bg-white/5 px-2.5 py-1">SEO Ready</span>
+              <span class="rounded-md bg-white/5 px-2.5 py-1">CMS</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section id="pricing" class="border-b border-white/10 py-24">
+      <div class="mx-auto max-w-6xl px-6">
+        <div class="font-mono text-xs uppercase tracking-widest text-indigo-400">Transparent Packages</div>
+        <h2 class="mt-2 text-3xl font-bold tracking-tight text-white sm:text-4xl">Simple, predictable pricing</h2>
+        <div class="mt-12 grid gap-6 md:grid-cols-3">
+          <div class="rounded-2xl border border-white/10 bg-[#111115] p-8">
+            <div class="text-sm font-medium text-emerald-400">Student Pack</div>
+            <div class="mt-3 text-3xl font-bold text-white">₹2,999+</div>
+            <p class="mt-2 text-xs text-zinc-500">All-Course Internships & College Projects</p>
+            <ul class="mt-6 space-y-3 text-sm text-zinc-300">
+              <li>✓ Project in Your Course Domain</li>
+              <li>✓ Complete Source Code & Report</li>
+              <li>✓ Printable & Verified Certificate</li>
+              <li>✓ 1-on-1 Viva & Code Explanation</li>
+            </ul>
+            <a href="#contact" class="mt-8 block rounded-lg border border-emerald-500/40 bg-emerald-500/10 py-2.5 text-center text-sm font-medium text-emerald-300 hover:bg-emerald-500/20">Enroll / Book Project</a>
+          </div>
+
+          <div class="relative rounded-2xl border border-indigo-500 bg-[#13131A] p-8 shadow-xl shadow-indigo-500/10">
+            <span class="absolute -top-3 right-6 rounded-full bg-indigo-600 px-3 py-0.5 text-xs font-medium text-white">Most Popular</span>
+            <div class="text-sm font-medium text-indigo-300">Business Launchpad</div>
+            <div class="mt-3 text-3xl font-bold text-white">₹24,999</div>
+            <p class="mt-2 text-xs text-zinc-400">Ideal for startups & business websites</p>
+            <ul class="mt-6 space-y-3 text-sm text-zinc-200">
+              <li>✓ Up to 6 custom responsive pages</li>
+              <li>✓ Fast performance & clean UI</li>
+              <li>✓ Basic SEO & WhatsApp/Lead integration</li>
+              <li>✓ 14-day delivery</li>
+            </ul>
+            <a href="#contact" class="mt-8 block rounded-lg bg-indigo-600 py-2.5 text-center text-sm font-medium text-white hover:bg-indigo-500">Choose Launchpad</a>
+          </div>
+
+          <div class="rounded-2xl border border-white/10 bg-[#111115] p-8">
+            <div class="text-sm font-medium text-zinc-400">Growth E-commerce / SaaS</div>
+            <div class="mt-3 text-3xl font-bold text-white">₹49,999+</div>
+            <p class="mt-2 text-xs text-zinc-500">Storefront, Web App, or OTT MVP</p>
+            <ul class="mt-6 space-y-3 text-sm text-zinc-300">
+              <li>✓ Custom full-stack web app or store</li>
+              <li>✓ Payment gateway integration</li>
+              <li>✓ Admin dashboard & CMS control</li>
+              <li>✓ 30 days post-launch support</li>
+            </ul>
+            <a href="#contact" class="mt-8 block rounded-lg border border-white/15 py-2.5 text-center text-sm font-medium text-white hover:bg-white/10">Request Blueprint</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Testimonial -->
+    <section id="testimonials" class="border-b border-white/10 py-24">
+      <div class="mx-auto max-w-4xl px-6 text-center">
+        <div class="font-mono text-xs uppercase tracking-widest text-indigo-400">Clients & Students</div>
+        <blockquote class="mt-6 text-xl font-medium leading-relaxed text-zinc-200 sm:text-2xl">
+          "Navya Codelabs built our platform smoothly and on schedule. The code quality, communication, and support from Harsh and the team made the entire process effortless."
+        </blockquote>
+        <div class="mt-6 flex items-center justify-center gap-3">
+          <span class="flex h-10 w-10 items-center justify-center rounded-full bg-indigo-600 font-semibold text-white">P</span>
+          <div class="text-left">
+            <div class="text-sm font-semibold text-white">Priya Shah</div>
+            <div class="text-xs text-zinc-400">Head of Product · Lumen Studios</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Form -->
+    <section id="contact" class="py-24">
+      <div class="mx-auto max-w-4xl px-6">
+        <div class="rounded-3xl border border-white/10 bg-gradient-to-b from-[#13131A] to-[#0B0B0E] p-8 sm:p-12">
+          <div class="inline-flex items-center gap-2 rounded-full bg-emerald-500/10 px-3 py-1 text-xs font-medium text-emerald-400">
+            <span class="h-1.5 w-1.5 rounded-full bg-emerald-400"></span>
+            Open for Business Projects & All-Course Internships
+          </div>
+          <h2 class="mt-4 text-3xl font-bold text-white sm:text-4xl">Get in touch with Navya Codelabs</h2>
+          <p class="mt-3 text-zinc-400">
+            Business website banwani ho ya kisi bhi course/branch ke liye internship ya college project chahiye, details bhejein. Hum 24 hours mein reply karte hain.
+          </p>
+
+          <form id="contactForm" action="https://api.web3forms.com/submit" method="POST" class="mt-8 grid gap-4 sm:grid-cols-2">
+            <input type="hidden" name="access_key" value="YOUR_ACCESS_KEY_HERE" />
+            <input type="hidden" name="subject" value="New Inquiry — Navya Codelabs Website" />
+
+            <input type="text" name="name" required placeholder="Your Full Name" class="rounded-lg border border-white/10 bg-black/50 px-4 py-3 text-sm text-white placeholder-zinc-500 focus:border-indigo-500 focus:outline-none" />
+            <input type="tel" name="phone" required placeholder="Phone / WhatsApp Number" class="rounded-lg border border-white/10 bg-black/50 px-4 py-3 text-sm text-white placeholder-zinc-500 focus:border-indigo-500 focus:outline-none" />
+            <input type="email" name="email" required placeholder="Email Address" class="rounded-lg border border-white/10 bg-black/50 px-4 py-3 text-sm text-white placeholder-zinc-500 focus:border-indigo-500 focus:outline-none" />
+            <select name="inquiry_type" class="rounded-lg border border-white/10 bg-black/50 px-4 py-3 text-sm text-zinc-300 focus:border-indigo-500 focus:outline-none">
+              <option value="Student Internship (All Courses)">Student — Internship (Any Course/Domain)</option>
+              <option value="Student College Project">Student — Final / Minor Year College Project</option>
+              <option value="Business Web App">Business — Custom Web Application</option>
+              <option value="E-commerce Platform">Business — E-commerce Storefront</option>
+              <option value="OTT Streaming">Business — OTT & Streaming Platform</option>
+            </select>
+            <textarea name="message" rows="4" required placeholder="Tell us your course/branch, domain (Web, AI/ML, Python, App, etc.), project idea, or business requirements..." class="rounded-lg border border-white/10 bg-black/50 px-4 py-3 text-sm text-white placeholder-zinc-500 focus:border-indigo-500 focus:outline-none sm:col-span-2"></textarea>
+
+            <button type="submit" class="rounded-lg bg-indigo-600 px-6 py-3.5 text-sm font-semibold text-white transition hover:bg-indigo-500">
+              Send Inquiry →
+            </button>
+            <a href="https://wa.me/919408007688?text=Hi%20Navya%20Codelabs,%20I%20want%20to%20inquire%20about%20a%20project/internship." target="_blank" class="flex items-center justify-center rounded-lg border border-emerald-500/40 bg-emerald-500/10 px-6 py-3.5 text-sm font-semibold text-emerald-300 transition hover:bg-emerald-500/20">
+              Chat on WhatsApp
+            </a>
+          </form>
+          <p id="form-msg" class="mt-4 hidden text-sm text-emerald-400">
+            ✓ Thank you! Navya Codelabs has received your inquiry and will reply within 24 hours.
+          </p>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- ==================== VERIFICATION & ADMIN PORTAL VIEW ==================== -->
+  <div id="verifyView" class="no-print hidden">
+    <main class="mx-auto w-full max-w-3xl px-6 py-14">
+      <div class="mb-6 flex flex-wrap items-center justify-between gap-3">
+        <button type="button" onclick="showMainView()" class="inline-flex items-center gap-2 text-sm text-zinc-400 transition hover:text-white">
+          ← Back to Navya Codelabs Home
+        </button>
+        <button type="button" onclick="toggleAdminPanel()" class="rounded-lg border border-indigo-500/40 bg-indigo-500/10 px-3.5 py-1.5 font-mono text-xs text-indigo-300 transition hover:bg-indigo-500/20">
+          ⚙ Admin: Generate / Edit / Delete IDs
+        </button>
+      </div>
+
+      <!-- Public Credential Verification Box -->
+      <div class="rounded-3xl border border-white/10 bg-[#111115] p-8 shadow-2xl sm:p-10">
+        <div class="font-mono inline-flex items-center gap-2 rounded-full bg-indigo-500/10 px-3 py-1 text-xs text-indigo-300">
+          Official Credential Verification Portal
+        </div>
+        <h1 class="mt-4 text-2xl font-bold text-white sm:text-3xl">Verify Offer Letter & Certificate</h1>
+        <p class="mt-2 text-sm text-zinc-400">
+          Enter the unique Credential ID (<span class="font-mono text-zinc-300">NC-YYMM-XXXX</span>) printed on the Offer Letter or Internship Completion Certificate to verify authenticity.
+        </p>
+
+        <!-- Search Input -->
+        <form onsubmit="verifyCredential(event)" class="mt-6 flex flex-col gap-3 sm:flex-row">
+          <input
+            id="certInput"
+            type="text"
+            required
+            placeholder="e.g. NC-2612-8492"
+            class="font-mono flex-1 rounded-xl border border-white/15 bg-black/60 px-4 py-3 text-sm uppercase text-white placeholder-zinc-600 focus:border-indigo-500 focus:outline-none"
+          />
+          <button type="submit" class="rounded-xl bg-indigo-600 px-6 py-3 text-sm font-semibold text-white transition hover:bg-indigo-500">
+            Verify Now
+          </button>
+        </form>
+
+        <!-- Sample Hint -->
+        <p id="sampleHints" class="mt-2.5 text-xs text-zinc-500"></p>
+
+        <!-- Error Message -->
+        <div id="errorBox" class="mt-6 hidden rounded-xl border border-red-500/30 bg-red-500/10 p-4 text-sm text-red-300">
+          ❌ Invalid Credential ID. No matching record found in Navya Codelabs database. Please check the ID and try again.
+        </div>
+
+        <!-- Verified Result Card -->
+        <div id="resultBox" class="mt-8 hidden space-y-6 border-t border-white/10 pt-6">
+          <div class="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-emerald-500/30 bg-emerald-500/10 px-4 py-3">
+            <div class="flex items-center gap-2 text-sm font-semibold text-emerald-300">
+              <span>✓</span> Verified Authentic Credential
+            </div>
+            <span id="resStatusBadge" class="font-mono rounded bg-emerald-500/20 px-2.5 py-0.5 text-xs font-semibold text-emerald-200">COMPLETED</span>
+          </div>
+
+          <!-- Print Action Bar -->
+          <div class="flex flex-wrap items-center gap-3">
+            <button type="button" onclick="openPrintDoc(currentVerifiedId, 'certificate')" class="rounded-xl bg-indigo-600 px-4 py-2.5 text-xs font-semibold text-white transition hover:bg-indigo-500">
+              🖨 Print A4 Certificate
+            </button>
+            <button type="button" onclick="openPrintDoc(currentVerifiedId, 'offer')" class="rounded-xl border border-white/15 bg-white/5 px-4 py-2.5 text-xs font-semibold text-zinc-200 transition hover:bg-white/10">
+              🖨 Print Offer Letter
+            </button>
+          </div>
+
+          <!-- Student Details Grid -->
+          <div class="grid gap-4 rounded-2xl border border-white/10 bg-black/40 p-5 text-sm sm:grid-cols-2">
+            <div>
+              <div class="text-xs text-zinc-500">Student Name</div>
+              <div id="resName" class="mt-0.5 font-semibold text-white"></div>
+            </div>
+            <div>
+              <div class="text-xs text-zinc-500">Credential ID</div>
+              <div id="resId" class="font-mono mt-0.5 font-semibold text-indigo-400"></div>
+            </div>
+            <div>
+              <div class="text-xs text-zinc-500">College & Course / Stream</div>
+              <div id="resCollege" class="mt-0.5 text-zinc-200"></div>
+            </div>
+            <div>
+              <div class="text-xs text-zinc-500">Domain / Track</div>
+              <div id="resDomain" class="mt-0.5 text-zinc-200"></div>
+            </div>
+            <div>
+              <div class="text-xs text-zinc-500">Internship Duration</div>
+              <div id="resDuration" class="mt-0.5 text-zinc-200"></div>
+            </div>
+            <div>
+              <div class="text-xs text-zinc-500">Project Title</div>
+              <div id="resProject" class="mt-0.5 text-zinc-200"></div>
+            </div>
+          </div>
+
+          <!-- 4-Step Verification Timeline -->
+          <div>
+            <h3 class="font-mono text-xs uppercase tracking-wider text-zinc-400">4-Stage Verification Record</h3>
+            <div class="mt-4 space-y-4 border-l-2 border-indigo-500/40 pl-5">
+              <div class="relative">
+                <span id="dot1" class="absolute -left-[27px] top-1 h-3.5 w-3.5 rounded-full bg-emerald-500 ring-4 ring-[#111115]"></span>
+                <div class="text-sm font-semibold text-white">Step 1: Offer Letter Issued & Verified</div>
+                <div id="step1Date" class="text-xs text-zinc-400"></div>
+              </div>
+              <div class="relative">
+                <span id="dot2" class="absolute -left-[27px] top-1 h-3.5 w-3.5 rounded-full bg-emerald-500 ring-4 ring-[#111115]"></span>
+                <div class="text-sm font-semibold text-white">Step 2: Onboarding & Project Assigned</div>
+                <div id="step2Date" class="text-xs text-zinc-400"></div>
+              </div>
+              <div class="relative">
+                <span id="dot3" class="absolute -left-[27px] top-1 h-3.5 w-3.5 rounded-full bg-emerald-500 ring-4 ring-[#111115]"></span>
+                <div class="text-sm font-semibold text-white">Step 3: Project Review & Deployment Passed</div>
+                <div id="step3Date" class="text-xs text-zinc-400"></div>
+              </div>
+              <div class="relative">
+                <span id="dot4" class="absolute -left-[27px] top-1 h-3.5 w-3.5 rounded-full bg-emerald-500 ring-4 ring-[#111115]"></span>
+                <div class="text-sm font-semibold text-white">Step 4: Internship Completion Certificate Issued</div>
+                <div id="step4Date" class="text-xs text-zinc-400"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ==================== ADMIN PANEL (CREATE / EDIT / DELETE) ==================== -->
+      <div id="adminPanel" class="mt-8 hidden rounded-3xl border border-indigo-500/30 bg-[#111115] p-8 shadow-2xl">
+        <!-- Admin PIN Lock -->
+        <div id="adminLoginBox">
+          <div class="font-mono text-xs uppercase tracking-wider text-indigo-400">Admin Access</div>
+          <h2 class="mt-1 text-xl font-bold text-white">Certificate Manager Login</h2>
+          <p class="mt-1 text-xs text-zinc-400">Default PIN: <span class="font-mono text-zinc-200">NC-ADMIN-2026</span> (you can change it inside the script).</p>
+          <div class="mt-4 flex flex-col gap-3 sm:flex-row">
+            <input id="adminPinInput" type="password" placeholder="Enter Admin PIN" class="font-mono flex-1 rounded-xl border border-white/15 bg-black/60 px-4 py-2.5 text-sm text-white focus:border-indigo-500 focus:outline-none" />
+            <button type="button" onclick="unlockAdmin()" class="rounded-xl bg-indigo-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-indigo-500">
+              Unlock Manager
+            </button>
+          </div>
+          <p id="adminPinError" class="mt-2 hidden text-xs text-red-400">Incorrect PIN. Try NC-ADMIN-2026.</p>
+        </div>
+
+        <!-- Unlocked Admin Dashboard -->
+        <div id="adminDashboard" class="hidden space-y-8">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-4">
+            <div>
+              <div class="font-mono text-xs uppercase tracking-wider text-emerald-400">Admin Control Center</div>
+              <h2 id="adminFormTitle" class="mt-1 text-xl font-bold text-white">Generate New Certificate Record</h2>
+            </div>
+            <button type="button" onclick="lockAdmin()" class="rounded-lg border border-white/15 px-3 py-1.5 text-xs text-zinc-400 hover:text-white">
+              Lock
+            </button>
+          </div>
+
+          <!-- Create / Edit Form -->
+          <form id="certForm" onsubmit="saveRecord(event)" class="grid gap-4 sm:grid-cols-2">
+            <input type="hidden" id="editingOriginalId" value="" />
+
+            <div class="sm:col-span-2">
+              <label class="block text-xs text-zinc-400">Credential ID (Format: NC-YYMM-XXXX)</label>
+              <div class="mt-1.5 flex gap-2">
+                <input id="f_id" type="text" required readonly class="font-mono flex-1 rounded-xl border border-white/15 bg-black/60 px-4 py-2.5 text-sm font-semibold text-indigo-300 focus:border-indigo-500 focus:outline-none" />
+                <button type="button" id="regenBtn" onclick="setFreshGeneratedId()" class="rounded-xl border border-white/15 bg-white/5 px-4 py-2.5 text-xs font-medium text-zinc-200 hover:bg-white/10">
+                  ↻ New 4-Digit ID
+                </button>
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs text-zinc-400">Student Full Name</label>
+              <input id="f_name" type="text" required placeholder="e.g. Riya Patel" class="mt-1.5 w-full rounded-xl border border-white/15 bg-black/60 px-4 py-2.5 text-sm text-white focus:border-indigo-500 focus:outline-none" />
+            </div>
+
+            <div>
+              <label class="block text-xs text-zinc-400">College & Course / Branch</label>
+              <input id="f_college" type="text" required placeholder="e.g. HNGU — BCA Sem 5" class="mt-1.5 w-full rounded-xl border border-white/15 bg-black/60 px-4 py-2.5 text-sm text-white focus:border-indigo-500 focus:outline-none" />
+            </div>
+
+            <div>
+              <label class="block text-xs text-zinc-400">Domain / Course Track</label>
+              <input id="f_domain" type="text" required placeholder="e.g. AI & Machine Learning / Python" class="mt-1.5 w-full rounded-xl border border-white/15 bg-black/60 px-4 py-2.5 text-sm text-white focus:border-indigo-500 focus:outline-none" />
+            </div>
+
+            <div>
+              <label class="block text-xs text-zinc-400">Duration</label>
+              <input id="f_duration" type="text" required placeholder="e.g. 10 Dec 2026 – 10 Jan 2027 (1 Month)" class="mt-1.5 w-full rounded-xl border border-white/15 bg-black/60 px-4 py-2.5 text-sm text-white focus:border-indigo-500 focus:outline-none" />
+            </div>
+
+            <div>
+              <label class="block text-xs text-zinc-400">Project Title</label>
+              <input id="f_project" type="text" required placeholder="e.g. Smart Attendance & Analytics System" class="mt-1.5 w-full rounded-xl border border-white/15 bg-black/60 px-4 py-2.5 text-sm text-white focus:border-indigo-500 focus:outline-none" />
+            </div>
+
+            <div>
+              <label class="block text-xs text-zinc-400">Status</label>
+              <select id="f_status" class="mt-1.5 w-full rounded-xl border border-white/15 bg-black/60 px-4 py-2.5 text-sm text-white focus:border-indigo-500 focus:outline-none">
+                <option value="COMPLETED">COMPLETED</option>
+                <option value="IN PROGRESS (OFFER VERIFIED)">IN PROGRESS (OFFER VERIFIED)</option>
+              </select>
+            </div>
+
+            <div>
+              <label class="block text-xs text-zinc-400">Step 1 Note (Offer Letter)</label>
+              <input id="f_step1" type="text" required class="mt-1.5 w-full rounded-xl border border-white/15 bg-black/60 px-4 py-2.5 text-sm text-white focus:border-indigo-500 focus:outline-none" />
+            </div>
+
+            <div>
+              <label class="block text-xs text-zinc-400">Step 2 Note (Onboarding)</label>
+              <input id="f_step2" type="text" required class="mt-1.5 w-full rounded-xl border border-white/15 bg-black/60 px-4 py-2.5 text-sm text-white focus:border-indigo-500 focus:outline-none" />
+            </div>
+
+            <div>
+              <label class="block text-xs text-zinc-400">Step 3 Note (Review / Build)</label>
+              <input id="f_step3" type="text" required class="mt-1.5 w-full rounded-xl border border-white/15 bg-black/60 px-4 py-2.5 text-sm text-white focus:border-indigo-500 focus:outline-none" />
+            </div>
+
+            <div>
+              <label class="block text-xs text-zinc-400">Step 4 Note (Certificate)</label>
+              <input id="f_step4" type="text" required class="mt-1.5 w-full rounded-xl border border-white/15 bg-black/60 px-4 py-2.5 text-sm text-white focus:border-indigo-500 focus:outline-none" />
+            </div>
+
+            <div class="flex flex-wrap gap-3 sm:col-span-2">
+              <button type="submit" id="saveCertBtn" class="rounded-xl bg-emerald-600 px-6 py-2.5 text-sm font-semibold text-white hover:bg-emerald-500">
+                Save & Generate Certificate
+              </button>
+              <button type="button" onclick="resetAdminForm()" class="rounded-xl border border-white/15 px-4 py-2.5 text-sm text-zinc-300 hover:bg-white/5">
+                Clear / New
+              </button>
+            </div>
+          </form>
+
+          <!-- Existing Records List (Print / Edit / Delete) -->
+          <div class="border-t border-white/10 pt-6">
+            <h3 class="font-mono text-xs uppercase tracking-wider text-zinc-400">Saved Certificates (<span id="recordCount">0</span>)</h3>
+            <div id="recordsList" class="mt-4 space-y-3"></div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- ==================== A4 LANDSCAPE FULL-SIZE PRINT MODAL ==================== -->
+  <div id="printOverlay" class="fixed inset-0 z-50 hidden overflow-y-auto bg-black/85 p-4 backdrop-blur-sm sm:p-6">
+    <div id="printContainer" class="mx-auto max-w-[1060px]">
+      <!-- Top Action Bar (Hidden during print) -->
+      <div class="no-print mb-4 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-white/15 bg-[#111115] px-5 py-3.5">
+        <div class="flex items-center gap-2">
+          <button type="button" id="tabCertBtn" onclick="switchPrintMode('certificate')" class="rounded-lg bg-indigo-600 px-3.5 py-1.5 text-xs font-semibold text-white">
+            A4 Certificate
+          </button>
+          <button type="button" id="tabOfferBtn" onclick="switchPrintMode('offer')" class="rounded-lg border border-white/15 bg-white/5 px-3.5 py-1.5 text-xs font-semibold text-zinc-300 hover:bg-white/10">
+            Offer Letter
+          </button>
+          <span class="hidden font-mono text-[11px] text-zinc-400 sm:inline">· Landscape (A4)</span>
+        </div>
+        <div class="flex items-center gap-2.5">
+          <button type="button" onclick="window.print()" class="rounded-lg bg-emerald-600 px-4 py-1.5 text-xs font-semibold text-white hover:bg-emerald-500">
+            🖨 Print / Save PDF
+          </button>
+          <button type="button" onclick="closePrintDoc()" class="rounded-lg border border-white/15 px-3.5 py-1.5 text-xs text-zinc-300 hover:bg-white/10">
+            ✕ Close
+          </button>
+        </div>
+      </div>
+
+      <!-- Full-Size A4 Landscape Certificate Sheet (297mm x 210mm) -->
+      <div id="printSheet" class="relative flex aspect-[297/210] w-full flex-col justify-between overflow-hidden rounded-xl border border-slate-300 bg-white text-slate-900 shadow-2xl">
+        <!-- Top Brand Accent Strip -->
+        <div class="h-2.5 w-full bg-gradient-to-r from-[#070709] via-indigo-600 to-emerald-600"></div>
+
+        <!-- Subtle Corner Frame Accents -->
+        <div class="pointer-events-none absolute inset-4 rounded-lg border border-indigo-950/15"></div>
+        <div class="pointer-events-none absolute top-4 left-4 h-7 w-7 border-t-2 border-l-2 border-indigo-600"></div>
+        <div class="pointer-events-none absolute top-4 right-4 h-7 w-7 border-t-2 border-r-2 border-emerald-600"></div>
+        <div class="pointer-events-none absolute bottom-4 left-4 h-7 w-7 border-b-2 border-l-2 border-emerald-600"></div>
+        <div class="pointer-events-none absolute bottom-4 right-4 h-7 w-7 border-b-2 border-r-2 border-indigo-600"></div>
+
+        <!-- Certificate Inner Content -->
+        <div class="relative z-10 flex flex-1 flex-col justify-between px-10 py-8 sm:px-14 sm:py-9">
+
+          <!-- Header Row -->
+          <div class="flex items-center justify-between gap-4 border-b border-slate-200 pb-4">
+            <div class="flex items-center gap-3.5">
+              <div class="flex h-11 w-11 items-center justify-center rounded-xl bg-[#070709] font-mono text-base font-bold text-white ring-2 ring-indigo-600/40">
+                NC
+              </div>
+              <div>
+                <div class="text-lg font-extrabold tracking-tight text-slate-950">NAVYA CODELABS</div>
+                <div class="text-xs font-medium text-slate-600">Web Builders · Software Engineering · Multi-Domain Tech Academy</div>
+                <div class="text-[11px] text-slate-500">Himatnagar, Gujarat · navyacodelab@gmail.com · +91 94080 07688</div>
+              </div>
+            </div>
+
+            <div class="text-right">
+              <div class="inline-flex items-center gap-1.5 rounded-full border border-emerald-600/25 bg-emerald-50 px-3 py-1 font-mono text-[11px] font-semibold text-emerald-700">
+                <span class="h-1.5 w-1.5 rounded-full bg-emerald-600"></span>
+                VERIFIED RECORD
+              </div>
+              <div class="font-mono mt-1.5 text-xs font-bold text-indigo-700">ID: <span id="p_id"></span></div>
+              <div id="p_date" class="text-[11px] text-slate-500"></div>
+            </div>
+          </div>
+
+          <!-- Center Title & Student Presentation -->
+          <div class="my-auto py-3 text-center">
+            <div id="p_badge" class="font-mono inline-block rounded-full bg-indigo-50 px-4 py-1 text-[11px] font-semibold tracking-widest text-indigo-700 uppercase">
+              OFFICIAL CERTIFICATE OF COMPLETION
+            </div>
+            <h2 id="p_title" class="mt-2 text-2xl font-extrabold tracking-tight text-slate-950 sm:text-4xl">
+              Certificate of Internship Completion
+            </h2>
+
+            <p id="p_intro" class="mx-auto mt-3 max-w-3xl text-sm leading-relaxed text-slate-600 sm:text-base">
+              This is to proudly certify that
+            </p>
+
+            <div id="p_name" class="mt-1.5 text-2xl font-extrabold tracking-tight text-indigo-950 sm:text-3xl"></div>
+            <div id="p_college" class="mt-0.5 text-xs font-medium text-slate-600 sm:text-sm"></div>
+
+            <p id="p_body" class="mx-auto mt-3 max-w-3xl text-xs leading-relaxed text-slate-700 sm:text-sm"></p>
+
+            <!-- Compact Details Strip -->
+            <div class="mx-auto mt-4 grid max-w-4xl grid-cols-1 gap-2.5 rounded-xl border border-slate-200 bg-slate-50/90 px-5 py-3.5 text-left text-xs sm:grid-cols-3">
+              <div>
+                <div class="font-mono text-[10px] font-semibold uppercase tracking-wider text-slate-400">Domain / Track</div>
+                <div id="p_domain" class="mt-0.5 font-semibold text-slate-900"></div>
+              </div>
+              <div>
+                <div class="font-mono text-[10px] font-semibold uppercase tracking-wider text-slate-400">Duration & Status</div>
+                <div id="p_duration_status" class="mt-0.5 font-semibold text-slate-900"></div>
+              </div>
+              <div>
+                <div class="font-mono text-[10px] font-semibold uppercase tracking-wider text-slate-400">Project / Work Title</div>
+                <div id="p_project" class="mt-0.5 font-semibold text-slate-900"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Footer Row: Credential Meta + Seal + Founder Signature -->
+          <div class="flex items-end justify-between gap-6 border-t border-slate-200 pt-4">
+            <div class="text-[11px] text-slate-500">
+              <div class="font-semibold text-slate-700">Navya Codelabs Credential Registry</div>
+              <div class="font-mono mt-0.5">Credential ID: <span id="p_id_foot" class="font-semibold text-indigo-700"></span></div>
+            </div>
+
+            <!-- Official Stamp / Seal Visual -->
+            <div class="hidden items-center justify-center sm:flex">
+              <div class="flex h-16 w-16 flex-col items-center justify-center rounded-full border-2 border-dashed border-indigo-700/50 bg-indigo-50/50 text-center">
+                <span class="font-mono text-[10px] font-bold tracking-wider text-indigo-800">NC SEAL</span>
+                <span class="text-[9px] font-semibold text-emerald-700">OFFICIAL</span>
+              </div>
+            </div>
+
+            <!-- Founder Signatory -->
+            <div class="text-right">
+              <div class="font-mono text-sm italic font-bold text-indigo-950">Harsh Bhoi</div>
+              <div class="mt-1 h-px w-44 bg-slate-400 ml-auto"></div>
+              <div class="mt-1 text-xs font-bold text-slate-950">Harsh Bhoi</div>
+              <div class="text-[11px] font-medium text-slate-600">Founder · Navya Codelabs</div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Bottom Brand Accent Strip -->
+        <div class="h-2 w-full bg-gradient-to-r from-emerald-600 via-indigo-600 to-[#070709]"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="no-print border-t border-white/10 py-14 text-sm text-zinc-400">
+    <div class="mx-auto grid max-w-6xl gap-10 px-6 sm:grid-cols-4">
+      <div class="sm:col-span-2">
+        <div class="flex items-center gap-2 text-base font-semibold text-white">
+          <span class="flex h-7 w-7 items-center justify-center rounded bg-indigo-600 font-mono text-xs font-bold text-white">NC</span>
+          Navya Codelabs
+        </div>
+        <p class="mt-3 max-w-sm text-zinc-500">
+          Founded by Harsh Bhoi. Building web & software solutions for businesses and mentoring students across all tech courses with real internships & projects.
+        </p>
+        <p class="mt-4 text-xs text-zinc-600">© 2026 Navya Codelabs · Himatnagar, Gujarat · MSME Registered</p>
+      </div>
+
+      <div>
+        <div class="font-semibold text-white">Studio & Academy</div>
+        <ul class="mt-3 space-y-2">
+          <li><a href="#home" onclick="showMainView()" class="hover:text-white">Home</a></li>
+          <li><a href="#services" onclick="showMainView()" class="hover:text-white">Services</a></li>
+          <li><a href="#internships" onclick="showMainView()" class="hover:text-white">Internships & Projects</a></li>
+          <li><button type="button" onclick="showVerifyView()" class="text-emerald-400 hover:underline">Verify Certificate</button></li>
+        </ul>
+      </div>
+
+      <div>
+        <div class="font-semibold text-white">Contact</div>
+        <ul class="mt-3 space-y-2">
+          <li>Founder: Harsh Bhoi</li>
+          <li>navyacodelab@gmail.com</li>
+          <li>+91 94080 07688</li>
+          <li>Himatnagar, Gujarat, India</li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts: View Switcher + Form + Verification & Admin CRUD + A4 Print -->
+  <script>
+    const ADMIN_PIN = "NC-ADMIN-2026";
+    const STORAGE_KEY = "navya_codelabs_records_v1";
+
+    let currentVerifiedId = null;
+    let currentPrintId = null;
+    let currentPrintType = "certificate";
+
+    const defaultRecords = {
+      "NC-2612-8492": {
+        name: "Aarav Patel",
+        college: "HNGU — B.Tech / BCA",
+        domain: "Full-Stack Web & Cloud",
+        duration: "01 Nov 2026 – 05 Dec 2026 (5 Weeks)",
+        project: "E-Commerce Storefront with Payment Gateway",
+        status: "COMPLETED",
+        step1: "Verified — Offer Letter generated on 28 Oct 2026",
+        step2: "Verified — Assigned to engineering track on 01 Nov 2026",
+        step3: "Verified — Code review & live build approved on 03 Dec 2026",
+        step4: "Verified — Completion Certificate issued on 05 Dec 2026"
+      },
+      "NC-2612-3917": {
+        name: "Diya Sharma",
+        college: "GTU — MCA / B.Sc IT",
+        domain: "Python & Data Analytics",
+        duration: "15 Nov 2026 – 15 Dec 2026 (1 Month)",
+        project: "Healthcare Appointment & Analytics Portal",
+        status: "IN PROGRESS (OFFER VERIFIED)",
+        step1: "Verified — Offer Letter generated on 12 Nov 2026",
+        step2: "Verified — Project milestone 1 & 2 active",
+        step3: "Pending — Scheduled for final review",
+        step4: "Pending — Will be issued upon project completion"
+      }
+    };
+
+    function loadRecords() {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (!saved) {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(defaultRecords));
+        return { ...defaultRecords };
+      }
+      try {
+        return JSON.parse(saved);
+      } catch {
+        return { ...defaultRecords };
+      }
+    }
+
+    let records = loadRecords();
+
+    function saveAllRecords() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(records));
+      renderSampleHints();
+      renderAdminList();
+    }
+
+    // Format: NC-YYMM-XXXX (4-digit random number)
+    function generateCredentialId() {
+      const now = new Date();
+      const yy = String(now.getFullYear()).slice(-2);
+      const mm = String(now.getMonth() + 1).padStart(2, "0");
+      let id = "";
+      let attempts = 0;
+      do {
+        const rand4 = Math.floor(1000 + Math.random() * 9000);
+        id = `NC-${yy}${mm}-${rand4}`;
+        attempts++;
+      } while (records[id] && attempts < 50);
+      return id;
+    }
+
+    function renderSampleHints() {
+      const ids = Object.keys(records).slice(0, 3);
+      const container = document.getElementById("sampleHints");
+      if (!ids.length) {
+        container.innerHTML = "No records currently in database.";
+        return;
+      }
+      container.innerHTML = "Try sample IDs: " + ids.map(id =>
+        `<button type="button" onclick="fillSample('${id}')" class="font-mono text-indigo-400 underline mr-2">${id}</button>`
+      ).join("");
+    }
+
+    // 1. Switch between Main Site and Verification Portal
+    function showVerifyView() {
+      document.getElementById('mainView').classList.add('hidden');
+      document.getElementById('verifyView').classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function showMainView() {
+      document.getElementById('verifyView').classList.add('hidden');
+      document.getElementById('mainView').classList.remove('hidden');
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      renderSampleHints();
+      resetAdminForm();
+      const params = new URLSearchParams(window.location.search);
+      const id = params.get('verify');
+      if (id) {
+        showVerifyView();
+        document.getElementById('certInput').value = id;
+        verifyCredential(new Event('submit'));
+      }
+    });
+
+    // 2. Contact Form Handler
+    const form = document.getElementById('contactForm');
+    const msg = document.getElementById('form-msg');
+    form.addEventListener('submit', async function (e) {
+      e.preventDefault();
+      const formData = new FormData(form);
+      const response = await fetch(form.action, {
+        method: 'POST',
+        body: formData
+      });
+      if (response.ok) {
+        msg.classList.remove('hidden');
+        form.reset();
+      } else {
+        alert('Please add your Web3Forms Access Key in the HTML to receive emails!');
+      }
+    });
+
+    // 3. Public Credential Verification
+    function fillSample(id) {
+      document.getElementById('certInput').value = id;
+    }
+
+    function verifyCredential(e) {
+      e.preventDefault();
+      records = loadRecords();
+      const input = document.getElementById('certInput').value.trim().toUpperCase();
+      const errorBox = document.getElementById('errorBox');
+      const resultBox = document.getElementById('resultBox');
+      const data = records[input];
+
+      if (!data) {
+        currentVerifiedId = null;
+        resultBox.classList.add('hidden');
+        errorBox.classList.remove('hidden');
+        return;
+      }
+
+      currentVerifiedId = input;
+      errorBox.classList.add('hidden');
+      resultBox.classList.remove('hidden');
+
+      document.getElementById('resName').textContent = data.name;
+      document.getElementById('resId').textContent = input;
+      document.getElementById('resCollege').textContent = data.college;
+      document.getElementById('resDomain').textContent = data.domain;
+      document.getElementById('resDuration').textContent = data.duration;
+      document.getElementById('resProject').textContent = data.project;
+      document.getElementById('resStatusBadge').textContent = data.status;
+
+      document.getElementById('step1Date').textContent = data.step1;
+      document.getElementById('step2Date').textContent = data.step2;
+      document.getElementById('step3Date').textContent = data.step3;
+      document.getElementById('step4Date').textContent = data.step4;
+
+      const isPending = data.status.includes("IN PROGRESS");
+      document.getElementById('dot3').className = `absolute -left-[27px] top-1 h-3.5 w-3.5 rounded-full ring-4 ring-[#111115] ${isPending ? 'bg-amber-400' : 'bg-emerald-500'}`;
+      document.getElementById('dot4').className = `absolute -left-[27px] top-1 h-3.5 w-3.5 rounded-full ring-4 ring-[#111115] ${isPending ? 'bg-zinc-600' : 'bg-emerald-500'}`;
+    }
+
+    // 4. A4 Landscape Print Preview (Certificate / Offer Letter)
+    function openPrintDoc(id, type = "certificate") {
+      records = loadRecords();
+      if (!id || !records[id]) return;
+      currentPrintId = id;
+      currentPrintType = type;
+
+      const d = records[id];
+      const todayStr = new Date().toLocaleDateString("en-GB", { day: "2-digit", month: "long", year: "numeric" });
+
+      document.getElementById("p_id").textContent = id;
+      document.getElementById("p_id_foot").textContent = id;
+      document.getElementById("p_date").textContent = `Issued: ${todayStr}`;
+
+      document.getElementById("p_name").textContent = d.name;
+      document.getElementById("p_college").textContent = d.college;
+      document.getElementById("p_domain").textContent = d.domain;
+      document.getElementById("p_duration_status").textContent = `${d.duration} · ${d.status}`;
+      document.getElementById("p_project").textContent = d.project;
+
+      const certBtn = document.getElementById("tabCertBtn");
+      const offerBtn = document.getElementById("tabOfferBtn");
+
+      if (type === "offer") {
+        certBtn.className = "rounded-lg border border-white/15 bg-white/5 px-3.5 py-1.5 text-xs font-semibold text-zinc-300 hover:bg-white/10";
+        offerBtn.className = "rounded-lg bg-indigo-600 px-3.5 py-1.5 text-xs font-semibold text-white";
+
+        document.getElementById("p_badge").textContent = "INTERNSHIP OFFER LETTER";
+        document.getElementById("p_title").textContent = "Offer of Internship & Project Training";
+        document.getElementById("p_intro").textContent = "This letter formally extends an internship offer to";
+        document.getElementById("p_body").innerHTML = `
+          for the <strong>${d.domain}</strong> track at <strong>Navya Codelabs</strong> during <strong>${d.duration}</strong>,
+          working on <strong>"${d.project}"</strong> with practical project milestones and mentorship.
+        `;
+      } else {
+        offerBtn.className = "rounded-lg border border-white/15 bg-white/5 px-3.5 py-1.5 text-xs font-semibold text-zinc-300 hover:bg-white/10";
+        certBtn.className = "rounded-lg bg-indigo-600 px-3.5 py-1.5 text-xs font-semibold text-white";
+
+        document.getElementById("p_badge").textContent = "OFFICIAL CERTIFICATE OF COMPLETION";
+        document.getElementById("p_title").textContent = "Certificate of Internship Completion";
+        document.getElementById("p_intro").textContent = "This is to proudly certify that";
+        document.getElementById("p_body").innerHTML = `
+          has successfully completed an internship program in <strong>${d.domain}</strong> at <strong>Navya Codelabs</strong>
+          during <strong>${d.duration}</strong>, contributing to <strong>"${d.project}"</strong> with dedication and technical commitment.
+        `;
+      }
+
+      document.getElementById("printOverlay").classList.remove("hidden");
+    }
+
+    function switchPrintMode(type) {
+      if (currentPrintId) {
+        openPrintDoc(currentPrintId, type);
+      }
+    }
+
+    function closePrintDoc() {
+      document.getElementById("printOverlay").classList.add("hidden");
+    }
+
+    // 5. Admin Manager (Create / Edit / Delete)
+    function toggleAdminPanel() {
+      const panel = document.getElementById("adminPanel");
+      panel.classList.toggle("hidden");
+    }
+
+    function unlockAdmin() {
+      const pin = document.getElementById("adminPinInput").value.trim();
+      if (pin === ADMIN_PIN) {
+        document.getElementById("adminPinError").classList.add("hidden");
+        document.getElementById("adminLoginBox").classList.add("hidden");
+        document.getElementById("adminDashboard").classList.remove("hidden");
+        resetAdminForm();
+        renderAdminList();
+      } else {
+        document.getElementById("adminPinError").classList.remove("hidden");
+      }
+    }
+
+    function lockAdmin() {
+      document.getElementById("adminPinInput").value = "";
+      document.getElementById("adminDashboard").classList.add("hidden");
+      document.getElementById("adminLoginBox").classList.remove("hidden");
+    }
+
+    function setFreshGeneratedId() {
+      document.getElementById("f_id").value = generateCredentialId();
+    }
+
+    function resetAdminForm() {
+      const today = new Date().toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric" });
+      document.getElementById("editingOriginalId").value = "";
+      document.getElementById("adminFormTitle").textContent = "Generate New Certificate Record";
+      document.getElementById("saveCertBtn").textContent = "Save & Generate Certificate";
+      document.getElementById("regenBtn").classList.remove("hidden");
+
+      document.getElementById("f_id").value = generateCredentialId();
+      document.getElementById("f_name").value = "";
+      document.getElementById("f_college").value = "";
+      document.getElementById("f_domain").value = "";
+      document.getElementById("f_duration").value = "";
+      document.getElementById("f_project").value = "";
+      document.getElementById("f_status").value = "COMPLETED";
+      document.getElementById("f_step1").value = `Verified — Offer Letter issued on ${today}`;
+      document.getElementById("f_step2").value = `Verified — Student onboarded & project assigned`;
+      document.getElementById("f_step3").value = `Verified — Project & code review completed`;
+      document.getElementById("f_step4").value = `Verified — Completion Certificate issued on ${today}`;
+    }
+
+    function saveRecord(e) {
+      e.preventDefault();
+      records = loadRecords();
+      const origId = document.getElementById("editingOriginalId").value.trim().toUpperCase();
+      const id = (origId || document.getElementById("f_id").value.trim().toUpperCase());
+
+      records[id] = {
+        name: document.getElementById("f_name").value.trim(),
+        college: document.getElementById("f_college").value.trim(),
+        domain: document.getElementById("f_domain").value.trim(),
+        duration: document.getElementById("f_duration").value.trim(),
+        project: document.getElementById("f_project").value.trim(),
+        status: document.getElementById("f_status").value,
+        step1: document.getElementById("f_step1").value.trim(),
+        step2: document.getElementById("f_step2").value.trim(),
+        step3: document.getElementById("f_step3").value.trim(),
+        step4: document.getElementById("f_step4").value.trim(),
+      };
+
+      saveAllRecords();
+      document.getElementById("certInput").value = id;
+      verifyCredential(new Event("submit"));
+      resetAdminForm();
+      alert(`Certificate record saved: ${id}`);
+    }
+
+    function editRecord(id) {
+      records = loadRecords();
+      const d = records[id];
+      if (!d) return;
+
+      document.getElementById("editingOriginalId").value = id;
+      document.getElementById("adminFormTitle").textContent = `Edit Certificate (${id})`;
+      document.getElementById("saveCertBtn").textContent = "Update Certificate";
+      document.getElementById("regenBtn").classList.add("hidden");
+
+      document.getElementById("f_id").value = id;
+      document.getElementById("f_name").value = d.name;
+      document.getElementById("f_college").value = d.college;
+      document.getElementById("f_domain").value = d.domain;
+      document.getElementById("f_duration").value = d.duration;
+      document.getElementById("f_project").value = d.project;
+      document.getElementById("f_status").value = d.status;
+      document.getElementById("f_step1").value = d.step1;
+      document.getElementById("f_step2").value = d.step2;
+      document.getElementById("f_step3").value = d.step3;
+      document.getElementById("f_step4").value = d.step4;
+
+      document.getElementById("adminPanel").scrollIntoView({ behavior: "smooth" });
+    }
+
+    function deleteRecord(id) {
+      if (!confirm(`Delete credential ${id}?`)) return;
+      records = loadRecords();
+      delete records[id];
+      saveAllRecords();
+      if (document.getElementById("certInput").value.trim().toUpperCase() === id) {
+        currentVerifiedId = null;
+        document.getElementById("resultBox").classList.add("hidden");
+      }
+    }
+
+    function renderAdminList() {
+      records = loadRecords();
+      const keys = Object.keys(records);
+      document.getElementById("recordCount").textContent = keys.length;
+      const list = document.getElementById("recordsList");
+
+      if (!keys.length) {
+        list.innerHTML = `<div class="rounded-xl border border-white/10 bg-black/30 p-4 text-xs text-zinc-500">No records saved yet. Use the form above to generate one.</div>`;
+        return;
+      }
+
+      list.innerHTML = keys.map(id => {
+        const r = records[id];
+        return `
+          <div class="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-white/10 bg-black/40 p-4 text-sm">
+            <div>
+              <div class="flex items-center gap-2">
+                <span class="font-mono font-semibold text-indigo-400">${id}</span>
+                <span class="rounded bg-white/5 px-2 py-0.5 font-mono text-[11px] text-zinc-300">${r.status}</span>
+              </div>
+              <div class="mt-1 font-medium text-white">${r.name} <span class="text-xs font-normal text-zinc-400">· ${r.domain}</span></div>
+              <div class="text-xs text-zinc-500">${r.college} · ${r.project}</div>
+            </div>
+            <div class="flex items-center gap-2">
+              <button type="button" onclick="openPrintDoc('${id}', 'certificate')" class="rounded-lg border border-emerald-500/40 bg-emerald-500/10 px-3 py-1.5 text-xs font-medium text-emerald-300 hover:bg-emerald-500/20">
+                Print A4
+              </button>
+              <button type="button" onclick="editRecord('${id}')" class="rounded-lg border border-indigo-500/40 bg-indigo-500/10 px-3 py-1.5 text-xs font-medium text-indigo-300 hover:bg-indigo-500/20">
+                Edit
+              </button>
+              <button type="button" onclick="deleteRecord('${id}')" class="rounded-lg border border-red-500/40 bg-red-500/10 px-3 py-1.5 text-xs font-medium text-red-300 hover:bg-red-500/20">
+                Delete
+              </button>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+  </script>
+</body>
+</html>
